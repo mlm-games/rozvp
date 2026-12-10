@@ -387,7 +387,11 @@ fn title_view(app: &mut PilotApp, _ctx: &RenderContext) -> View {
         .world
         .resource::<super::state::FlowControl>()
         .overlay;
-    let base = selector_ui(app);
+    let base = if overlay == Overlay::SeedChooser {
+        empty()
+    } else {
+        selector_ui(app)
+    };
     // Popups animate in over the hub like the old build.
     let layer = match overlay {
         Overlay::SeedChooser => {
