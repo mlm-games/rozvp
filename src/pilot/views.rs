@@ -381,7 +381,13 @@ fn short_seed(app: &PilotApp, name: &str) -> String {
     short_name(&t_seed(app, name))
 }
 
+static QUIT_PARKED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 fn title_view(app: &mut PilotApp, _ctx: &RenderContext) -> View {
+    if QUIT_PARKED.load(std::sync::atomic::Ordering::Relaxed) {
+        return Center(Modifier::new().fill_max_size())
+            .child(Text("The game has been closed."));
+    }
     let overlay = app
         .sim
         .world
@@ -1400,7 +1406,10 @@ fn apply_act(app: &mut PilotApp, act: UiAct) {
                 .overlay = Overlay::Credits;
         }
         UiAct::QuitApp => {
+            #[cfg(not(target_arch = "wasm32"))]
             std::process::exit(0);
+            #[cfg(target_arch = "wasm32")]
+            QUIT_PARKED.store(true, std::sync::atomic::Ordering::Relaxed);
         }
         UiAct::BumpVol(channel, up) => {
             let world = &app.sim.world;
