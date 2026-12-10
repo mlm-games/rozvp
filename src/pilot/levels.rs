@@ -330,7 +330,7 @@ pub fn load_level(world: &mut World, adventure_level: u32) {
     }
 }
 
-fn normalize_progress_ui(ui: &mut super::state::PilotUi) {
+pub(crate) fn normalize_progress_ui(ui: &mut super::state::PilotUi) {
     if ui.unlocked_seed_names.is_empty() {
         ui.unlocked_seed_names = starting_unlocked_seeds();
     }

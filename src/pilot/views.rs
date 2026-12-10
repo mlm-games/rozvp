@@ -1720,9 +1720,7 @@ fn confirm_chooser(app: &mut PilotApp) {
 /// Seed chooser entry from title: copies bank-eligible picks then opens.
 pub fn open_chooser(app: &mut PilotApp) {
     if let Ok(mut ui) = app.sim.world.resource::<super::state::UiShare>().ui.lock() {
-        if ui.unlocked_seed_names.is_empty() {
-            ui.unlocked_seed_names = super::levels::starting_unlocked_seeds();
-        }
+        super::levels::normalize_progress_ui(&mut ui);
         ui.chooser_picks = ui.seed_bank.iter().map(|s| s.seed_name.clone()).collect();
     }
     app.sim
